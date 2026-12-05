@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Metadata and responsive website -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website title and favicon -->
+
+    <title>Dearest Tenten | Golden Memories</title>
+    <link rel="icon" type="image/png" href="1010.png">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="little-moments-page">
+
+    <!-- =====================================
+         1. TOP ANNOUNCEMENT BAR
+    ====================================== -->
+
+    <div class="top-bar">
+        A LITTLE WORLD CALLED TENTEN
+    </div>
+
+
+    <!-- =====================================
+         2. NAVIGATION BAR
+    ====================================== -->
+
+    <nav class="navbar">
+
+        <!-- Website logo: Modern editorial style -->
+
+        <div class="logo">
+
+            <a href="index.html">
+
+                <span class="logo-small">DEAREST</span>
+
+                <span class="logo-large">TENTEN.</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- =================================
+             HORIZONTAL NAVIGATION LINKS
+        ================================== -->
+
+        <!-- HTML Hyperlinks:
+             Navigate between the five webpages.
+
+             CSS Flexbox:
+             Arranges navigation links horizontally.
+
+             Active class:
+             Highlights the current webpage. -->
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="background.html">Background</a>
+
+            <a href="education.html">Education</a>
+
+            <a href="gallery.html"
+               class="active"
+               aria-current="page">Little Moments</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <!-- =================================
+             CLOCK AND HAMBURGER MENU
+        ================================== -->
+
+        <div class="navbar-right">
+
+            <!-- JavaScript Date Object:
+                 Displays live date and time -->
+
+            <div id="clock"></div>
+
+
+            <!-- Hamburger menu button -->
+
+            <!-- JavaScript onclick:
+                 Opens the sidebar menu -->
+
+            <button class="menu-button"
+                    id="menuBtn"
+                    onclick="openMenu()"
+                    aria-label="Open navigation menu"
+                    aria-controls="sideMenu"
+                    aria-expanded="false">
+
+                <!-- Three horizontal lines created using CSS -->
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================
+         3. SLIDING SIDEBAR MENU
+    ====================================== -->
+
+    <!-- Menu overlay:
+         Darkens the webpage when the menu opens -->
+
+    <div class="menu-overlay"
+         id="menuOverlay"
+         onclick="closeMenu()">
+    </div>
+
+
+    <!-- HTML aside: Creates a sidebar section -->
+
+    <aside class="side-menu"
+           id="sideMenu"
+           aria-label="Website navigation"
+           aria-hidden="true">
+
+
+        <!-- Close menu button -->
+
+        <button class="menu-close"
+                onclick="closeMenu()"
+                aria-label="Close navigation menu">
+
+            &times;
+
+        </button>
+
+
+        <!-- Sidebar logo -->
+
+        <div class="side-menu-heading">
+
+            <span class="logo-small">DEAREST</span>
+
+            <h2>TENTEN.</h2>
+
+        </div>
+
+
+        <!-- HTML hyperlinks:
+             Navigate between the five webpages -->
+
+        <!-- HTML SVG:
+             Creates scalable vector icons -->
+
+        <!-- viewBox: Defines the icon coordinate system -->
+
+        <!-- stroke: Defines the outline colour -->
+
+        <!-- fill="none": Creates an outline icon -->
+
+
+        <div class="side-menu-links">
+
+
+            <!-- HOME -->
+
+            <a href="index.html">
+
+                <svg class="menu-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M3 10L12 3L21 10V20A1 1 0 0 1 20 21H4A1 1 0 0 1 3 20Z"/>
+
+                    <path d="M9 21V13H15V21"/>
+
+                </svg>
+
+                Home
+
+            </a>
+
+
+            <!-- BACKGROUND -->
+
+            <a href="background.html">
+
+                <svg class="menu-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="8" r="4"/>
+
+                    <path d="M4 21V19A8 8 0 0 1 20 19V21"/>
+
+                </svg>
+
+                Background
+
+            </a>
+
+
+            <!-- EDUCATION -->
+
+            <a href="education.html">
+
+                <svg class="menu-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M2 10L12 5L22 10L12 15Z"/>
+
+                    <path d="M6 12V17C9 20 15 20 18 17V12"/>
+
+                    <path d="M22 10V17"/>
+
+                </svg>
+
+                Education
+
+            </a>
+
+
+            <!-- LITTLE MOMENTS -->
+
+            <!-- Active class:
+                 Highlights the current webpage -->
+
+            <a href="gallery.html"
+               class="active"
+               aria-current="page">
+
+                <svg class="menu-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="5"
+                          y="3"
+                          width="16"
+                          height="16"
+                          rx="2"/>
+
+                    <circle cx="10" cy="8" r="2"/>
+
+                    <path d="M5 15L10 11L14 15L17 12L21 16"/>
+
+                    <path d="M3 7V19A2 2 0 0 0 5 21H17"/>
+
+                </svg>
+
+                Little Moments
+
+            </a>
+
+
+            <!-- CONTACT -->
+
+            <a href="contact.html">
+
+                <svg class="menu-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3"
+                          y="5"
+                          width="18"
+                          height="14"
+                          rx="2"/>
+
+                    <path d="M3 7L12 13L21 7"/>
+
+                </svg>
+
+                Contact
+
+            </a>
+
+        </div>
+
+
+        <!-- Sidebar bottom decoration -->
+
+        <div class="side-menu-bottom">
+
+            A little world called Tenten 
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         4. BACK TO HOME LINK
+    ====================================== -->
+
+    <!-- HTML hyperlink:
+         Returns the user to the homepage -->
+
+    <a href="index.html" class="back-home">
+
+        ← Back to Home
+
+    </a>
+
+
+    <!-- =====================================
+         5. GALLERY HERO SECTION
+    ====================================== -->
+
+    <section class="gallery-hero">
+
+        <h1>Moments in Motion.</h1>
+
+        <!-- Decorative horizontal line -->
+
+        <div class="gallery-line"></div>
+
+
+        <!-- =================================
+             PHOTO COLLAGE
+        ================================== -->
+
+        <!-- CSS Flexbox:
+             Arranges photographs next to each other -->
+
+        <!-- CSS Transform:
+             Rotates photographs to create a collage -->
+
+        <div class="hero-collage">
+
+            <!-- LEFT PHOTOGRAPH -->
+
+            <img src="tenten.jpg"
+                 class="collage-photo collage-left"
+                 alt="A memorable photograph of Felexcia">
+
+
+            <!-- MIDDLE PHOTOGRAPH -->
+
+            <img src="tenten2.jpg"
+                 class="collage-photo collage-middle"
+                 alt="A special moment of Felexcia">
+
+
+            <!-- RIGHT PHOTOGRAPH -->
+
+            <img src="tenten4.jpg"
+                 class="collage-photo collage-right"
+                 alt="Another beautiful memory of Felexcia">
+
+        </div>
+
+
+        <!-- =================================
+             GALLERY STATISTICS
+        ================================== -->
+
+        <div class="gallery-stats">
+
+            <div class="stat-item">
+
+                <h2>18</h2>
+
+                <p>CAPTURED MOMENTS</p>
+
+            </div>
+
+
+            <div class="stat-item">
+
+                <h2>06</h2>
+
+                <p>LITTLE FILMS</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             INTERACTIVE BUTTONS
+        ================================== -->
+
+        <div class="hero-buttons">
+
+            <!-- JavaScript Alert:
+                 Displays a special message -->
+
+            <button class="click-btn"
+                    onclick="showMessage()">
+
+                Click Me! ♡
+
+            </button>
+
+
+            <!-- HTML Bookmark:
+                 Navigates to a specific section
+                 within the same webpage -->
+
+            <a href="#explore"
+               class="explore-btn">
+
+                Explore Her Memories ↓
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         6. PHOTO AND VIDEO GALLERY
+    ====================================== -->
+
+    <section class="media-section" id="explore">
+
+
+        <!-- =================================
+             INTERACTIVE MEDIA TABS
+        ================================== -->
+
+        <!-- JavaScript Tabs:
+             Switches between photos and videos.
+
+             onclick: Calls a JavaScript function.
+
+             this: Refers to the clicked button.
+
+             active: Identifies the selected tab. -->
+
+        <div class="tab-buttons">
+
+            <button class="tab-btn active"
+                    onclick="openTab('photos', this)">
+
+                Captured Moments
+
+            </button>
+
+
+            <button class="tab-btn"
+                    onclick="openTab('videos', this)">
+
+                In Motion
+
+            </button>
+
+        </div>
+
+
+        <!-- =================================
+             7. PHOTO GALLERY TAB
+        ================================== -->
+
+        <!-- Active class:
+             Displays the photo gallery first -->
+
+        <div id="photos" class="tab-content active">
+
+            <div class="media-heading">
+
+                <div class="small-title">
+
+                    CAPTURED MOMENTS
+
+                </div>
+
+                <h2>Through the Lens.</h2>
+
+            </div>
+
+
+            <!-- =================================
+                 DYNAMIC PHOTO GRID
+            ================================== -->
+
+            <!-- JavaScript Array:
+                 Stores the 18 image filenames.
+
+                 JavaScript DOM:
+                 Creates and displays the images.
+
+                 CSS Grid:
+                 Arranges six photographs per page. -->
+
+            <div class="photo-grid" id="photoGrid">
+
+                <!-- Photographs are inserted using JavaScript -->
+
+            </div>
+
+
+            <!-- =================================
+                 PHOTO GALLERY PAGINATION
+            ================================== -->
+
+            <!-- Pagination:
+                 Divides 18 photographs into three pages.
+
+                 Each page contains six photographs. -->
+
+            <div class="pagination">
+
+
+                <!-- Previous page button -->
+
+                <!-- JavaScript changePage(-1):
+                     Moves to the previous page -->
+
+                <button class="page-btn"
+                        id="prevBtn"
+                        onclick="changePage(-1)">
+
+                    ❮ Previous
+
+                </button>
+
+
+                <!-- Page 1 -->
+
+                <button class="page-btn active"
+                        onclick="goToPage(1)">
+
+                    1
+
+                </button>
+
+
+                <!-- Page 2 -->
+
+                <button class="page-btn"
+                        onclick="goToPage(2)">
+
+                    2
+
+                </button>
+
+
+                <!-- Page 3 -->
+
+                <button class="page-btn"
+                        onclick="goToPage(3)">
+
+                    3
+
+                </button>
+
+
+                <!-- Next page button -->
+
+                <!-- JavaScript changePage(1):
+                     Moves to the next page -->
+
+                <button class="page-btn"
+                        id="nextBtn"
+                        onclick="changePage(1)">
+
+                    Next ❯
+
+                </button>
+
+            </div>
+
+
+            <!-- JavaScript updates the page information -->
+
+            <p class="page-info" id="pageInfo">
+
+                Page 1 of 3
+
+            </p>
+
+        </div>
+
+
+        <!-- =================================
+             8. VIDEO GALLERY TAB
+        ================================== -->
+
+        <div id="videos" class="tab-content">
+
+            <div class="media-heading">
+
+                <div class="small-title">
+
+                    MEMORIES IN MOTION
+
+                </div>
+
+                <h2>Little Clips, Endless Memories.</h2>
+
+            </div>
+
+
+            <!-- CSS Grid:
+                 Arranges six videos into rows and columns.
+
+                 Desktop layout:
+                 Three videos in the first row.
+                 Three videos in the second row. -->
+
+            <div class="video-grid">
+
+
+                <!-- =================================
+                     VIDEO 1
+                ================================== -->
+
+                <div class="video-card">
+
+                    <!-- HTML video:
+                         Embeds a video into the webpage.
+
+                         controls:
+                         Displays play, pause, volume
+                         and fullscreen controls.
+
+                         preload="metadata":
+                         Loads basic video information.
+
+                         playsinline:
+                         Allows inline playback on
+                         supported mobile devices. -->
+
+                    <video controls
+                           preload="metadata"
+                           playsinline>
+
+                        <source src="video1.mp4"
+                                type="video/mp4">
+
+                        Your browser does not support HTML video.
+
+                    </video>
+
+                </div>
+
+
+                <!-- =================================
+                     VIDEO 2
+                ================================== -->
+
+                <div class="video-card">
+
+                    <video controls
+                           preload="metadata"
+                           playsinline>
+
+                        <source src="video2.mp4"
+                                type="video/mp4">
+
+                        Your browser does not support HTML video.
+
+                    </video>
+
+                </div>
+
+
+                <!-- =================================
+                     VIDEO 3
+                ================================== -->
+
+                <div class="video-card">
+
+                    <video controls
+                           preload="metadata"
+                           playsinline>
+
+                        <source src="video3.mp4"
+                                type="video/mp4">
+
+                        Your browser does not support HTML video.
+
+                    </video>
+
+                </div>
+
+
+                <!-- =================================
+                     VIDEO 4
+                ================================== -->
+
+                <div class="video-card">
+
+                    <video controls
+                           preload="metadata"
+                           playsinline>
+
+                        <source src="video4.mp4"
+                                type="video/mp4">
+
+                        Your browser does not support HTML video.
+
+                    </video>
+
+                </div>
+
+
+                <!-- =================================
+                     VIDEO 5
+                ================================== -->
+
+                <div class="video-card">
+
+                    <video controls
+                           preload="metadata"
+                           playsinline>
+
+                        <source src="video5.mp4"
+                                type="video/mp4">
+
+                        Your browser does not support HTML video.
+
+                    </video>
+
+                </div>
+
+
+                <!-- =================================
+                     VIDEO 6
+                ================================== -->
+
+                <div class="video-card">
+
+                    <video controls
+                           preload="metadata"
+                           playsinline>
+
+                        <source src="video6.mp4"
+                                type="video/mp4">
+
+                        Your browser does not support HTML video.
+
+                    </video>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         9. PHOTO ENLARGEMENT POPUP
+    ====================================== -->
+
+    <!-- HTML Modal:
+         Displays an enlarged photograph.
+
+         JavaScript controls the visibility
+         and changes the selected image source. -->
+
+    <div id="imageModal"
+         class="gallery-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Enlarged photograph">
+
+
+        <!-- Close popup button -->
+
+        <button class="gallery-close"
+                onclick="closeImage()"
+                aria-label="Close photo">
+
+            &times;
+
+        </button>
+
+
+        <!-- Back to gallery button -->
+
+        <button class="modal-back"
+                onclick="closeImage()">
+
+            ← Back to Little Moments
+
+        </button>
+
+
+        <!-- JavaScript inserts the selected image source -->
+
+        <img class="modal-image"
+             id="largeImage"
+             alt="Enlarged photograph">
+
+    </div>
+
+
+    <!-- =====================================
+         10. SHARED WEBSITE FOOTER
+    ====================================== -->
+
+    <footer class="contact-footer">
+
+        <div class="contact-footer-logo">
+
+            Dearest Tenten
+
+        </div>
+
+
+        <!-- Footer navigation hyperlinks -->
+
+        <div class="contact-footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="background.html">Background</a>
+
+            <a href="education.html">Education</a>
+
+            <a href="gallery.html">Little Moments</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <!-- Centered copyright -->
+
+        <div class="contact-footer-bottom">
+
+            <p>
+                &copy; 2026 Developed by Racheal Erwina Nawie.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         11. BACK TO TOP BUTTON
+    ====================================== -->
+
+    <!-- JavaScript onclick:
+         Scrolls smoothly to the top of the page -->
+
+    <button id="topBtn"
+            onclick="scrollToTop()"
+            title="Go to top"
+            aria-label="Back to top">
+
+        ↑
+
+    </button>
+
+
+    <!-- External JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
