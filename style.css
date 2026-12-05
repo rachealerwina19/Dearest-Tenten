@@ -1,0 +1,3215 @@
+
+/* =========================================
+   DEAREST TENTEN
+   Theme: Midnight Navy and White
+========================================= */
+
+
+/* =========================================
+   1. GENERAL CSS
+========================================= */
+
+/* CSS Variables: Stores reusable colours */
+
+:root {
+    --navy: #243B55;
+    --dark-navy: #172B40;
+    --white: #FFFFFF;
+    --light-blue: #F4F6FA;
+    --text: #333333;
+    --muted: #666666;
+    --border: #DCE3EB;
+}
+
+/* Universal Selector:
+   Applies styling to all elements */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CSS Scroll Behaviour: Smooth scrolling */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* CSS Font Family: Specifies the font */
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--white);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* Grouping Selector */
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 56px;
+}
+
+h2 {
+    font-size: 40px;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+em {
+    color: var(--navy);
+}
+
+/* CSS Text Decoration: Removes underlines */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* CSS Cursor: Displays a pointer */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* CSS Transition: Smooth visual changes */
+
+button, a {
+    transition: 0.3s;
+}
+
+
+/* =========================================
+   2. TOP ANNOUNCEMENT BAR
+========================================= */
+
+.top-bar {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 9px 15px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   3. NAVIGATION BAR
+========================================= */
+
+/* CSS Flexbox:
+   display: flex arranges items in a row.
+
+   justify-content: space-between creates
+   space between elements.
+
+   align-items: center aligns items vertically. */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 5%;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* =========================================
+   WEBSITE LOGO
+========================================= */
+
+.logo a {
+    display: inline-flex;
+    flex-direction: column;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+}
+
+.logo-small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+.logo-large {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   HORIZONTAL NAVIGATION LINKS
+========================================= */
+
+/* CSS Flexbox: Arranges links horizontally. */
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.nav-links a {
+    position: relative;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 0;
+    white-space: nowrap;
+}
+
+/* CSS Pseudo-element: Creates an underline. */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--navy);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* CSS Media Query: Moves navigation to its own row
+   when the screen is too narrow for one row. */
+@media screen and (max-width: 1100px) {
+    .navbar .nav-links {
+        order: 3;
+        flex-basis: 100%;
+        gap: 16px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .navbar .nav-links {
+        gap: 8px 14px;
+    }
+    .nav-links a {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   NAVIGATION RIGHT SIDE
+========================================= */
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* =========================================
+   LIVE DATE AND TIME
+========================================= */
+
+#clock {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--navy);
+    text-align: center;
+    background-color: var(--light-blue);
+    padding: 9px 14px;
+    border-radius: 30px;
+}
+
+
+/* =========================================
+   HAMBURGER MENU BUTTON
+========================================= */
+
+/* CSS Flex Direction: Column
+   Arranges the three lines vertically */
+
+.menu-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+}
+
+/* Three horizontal lines */
+
+.menu-button span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    background-color: var(--navy);
+    border-radius: 2px;
+}
+
+/* CSS Hover: Changes colour when hovered */
+
+.menu-button:hover {
+    background-color: var(--light-blue);
+}
+
+
+/* =========================================
+   MENU OVERLAY
+========================================= */
+
+/* CSS Position Fixed:
+   Covers the entire browser window.
+
+   CSS Opacity:
+   Controls transparency.
+
+   CSS Visibility:
+   Hides or displays an element. */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 3000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.menu-overlay.active,
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   SLIDING SIDEBAR MENU
+========================================= */
+
+/* CSS Transform: translateX(100%)
+   Moves the sidebar outside the screen.
+
+   CSS Transition:
+   Creates a smooth sliding animation.
+
+   CSS Z-index:
+   Places the sidebar above other elements. */
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 350px;
+    max-width: 90vw;
+    background-color: var(--navy);
+    color: var(--white);
+    z-index: 3001;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 0.3s, visibility 0.3s;
+}
+
+/* Active class: Displays the sidebar */
+
+.side-menu.active,
+.side-menu.show,
+.side-menu.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+
+/* Close menu button */
+
+.menu-close {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    background-color: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 32px;
+    line-height: 1;
+    padding: 5px;
+}
+
+.menu-close:hover {
+    transform: rotate(90deg);
+}
+
+
+/* Sidebar heading */
+
+.side-menu-heading {
+    padding: 10px 0 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.side-menu-heading h2 {
+    color: var(--white);
+    font-size: 34px;
+}
+
+
+/* Sidebar navigation links */
+
+.side-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 25px 0;
+}
+
+.side-menu-links a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* SVG navigation icons */
+
+.menu-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+
+/* Hover effect */
+
+.side-menu-links a:hover {
+    background-color: rgba(255,255,255,0.15);
+}
+
+
+/* Active webpage */
+
+.side-menu-links a.active {
+    background-color: var(--white);
+    color: var(--navy);
+}
+
+
+/* Sidebar bottom text */
+
+.side-menu-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    text-align: center;
+    font-size: 12px;
+    font-style: italic;
+}
+
+
+/* =========================================
+   4. SHARED HEADINGS AND BUTTONS
+========================================= */
+
+.small-heading,
+.background-eyebrow,
+.contact-eyebrow,
+.small-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--navy);
+}
+
+.background-section-heading,
+.journey-heading,
+.contact-section-heading,
+.media-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.background-section-heading h2,
+.journey-heading h2,
+.contact-section-heading h2,
+.media-heading h2 {
+    margin-top: 10px;
+}
+
+.background-section-heading p,
+.journey-heading p,
+.contact-section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+
+/* Shared button styling */
+
+.main-button,
+.journey-button,
+.click-btn,
+.explore-btn {
+    display: inline-block;
+    background-color: var(--navy);
+    color: var(--white);
+    border: 2px solid var(--navy);
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* CSS Transform: translateY
+   Moves elements vertically */
+
+.main-button:hover,
+.journey-button:hover,
+.click-btn:hover,
+.explore-btn:hover {
+    background-color: var(--dark-navy);
+    border-color: var(--dark-navy);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   5. HOME PAGE
+========================================= */
+
+.hero {
+    text-align: center;
+    padding: 60px 5% 45px;
+    background-color: var(--white);
+}
+
+.hero h1 {
+    margin: 15px 0 35px;
+}
+
+.hero h1 span {
+    color: var(--navy);
+    font-style: italic;
+}
+
+
+/* =========================================
+   AUTOMATIC SLIDESHOW
+========================================= */
+
+/* CSS Max Width:
+   Limits the maximum width.
+
+   margin: auto centres the container. */
+
+.slideshow-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.slides {
+    position: relative;
+    background-color: var(--light-blue);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 5px solid var(--navy);
+}
+
+
+/* CSS Display None:
+   Hides inactive slideshow photographs */
+
+.mySlides {
+    display: none;
+}
+
+.mySlides:first-child {
+    display: block;
+}
+
+
+/* CSS Object Fit: Cover
+   Fills the photograph frame without stretching */
+
+.mySlides img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================
+   SLIDESHOW ARROWS
+========================================= */
+
+/* CSS Position Absolute:
+   Positions buttons over the slideshow */
+
+.prev,
+.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--white);
+    color: var(--navy);
+    font-size: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+.prev {
+    left: 15px;
+}
+
+.next {
+    right: 15px;
+}
+
+.prev:hover,
+.next:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+
+/* Slideshow bottom controls */
+
+.slide-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5px;
+}
+
+.dots {
+    display: flex;
+    gap: 9px;
+}
+
+
+/* CSS Border Radius: 50%
+   Creates a circular shape */
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: #DDDDDD;
+    border: none;
+    border-radius: 50%;
+}
+
+.dot.active,
+.dot:hover {
+    background-color: var(--navy);
+}
+
+
+/* Slideshow counter */
+
+#slideCounter {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.slideshow-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 18px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   DECORATIVE SCALLOPED DIVIDER
+========================================= */
+
+/* CSS Radial Gradient:
+   Creates a repeated curved pattern */
+
+.scallop-letter {
+    height: 24px;
+    background-image: radial-gradient(
+        circle at 20px 0,
+        var(--white) 20px,
+        var(--light-blue) 21px
+    );
+    background-size: 40px 24px;
+    background-repeat: repeat-x;
+}
+
+
+/* =========================================
+   PERSONAL LETTER SECTION
+========================================= */
+
+/* CSS Linear Gradient:
+   Creates a decorative gingham pattern */
+
+.letter-section {
+    padding: 70px 8%;
+    background-color: var(--light-blue);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(36,59,85,0.04) 50%,
+            transparent 50%
+        ),
+        linear-gradient(
+            rgba(36,59,85,0.04) 50%,
+            transparent 50%
+        );
+    background-size: 35px 35px;
+}
+
+
+/* CSS Grid:
+   Creates two columns */
+
+.letter-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.letter-text h2 {
+    font-size: 46px;
+    margin: 15px 0;
+}
+
+.letter-text h2 span {
+    color: var(--navy);
+    font-style: italic;
+}
+
+.letter-text p {
+    margin-bottom: 20px;
+}
+
+.letter-text .main-button {
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   POLAROID PHOTOGRAPH
+========================================= */
+
+/* CSS Transform: Rotate
+   Rotates the photograph slightly */
+
+.polaroid {
+    position: relative;
+    background-color: var(--white);
+    padding: 15px 15px 25px;
+    max-width: 420px;
+    width: 100%;
+    margin: auto;
+    transform: rotate(3deg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.polaroid-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    text-align: center;
+    margin-top: 15px;
+    color: var(--navy);
+}
+
+
+/* Decorative photograph tape */
+
+.photo-tape,
+.family-tape,
+.cat-tape {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    width: 100px;
+    height: 28px;
+    background-color: rgba(36,59,85,0.25);
+    z-index: 2;
+}
+
+
+/* =========================================
+   MUSIC PLAYER
+========================================= */
+
+.letter-music {
+    max-width: 500px;
+    margin: 55px auto 0;
+    padding: 25px;
+    background-color: var(--white);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.letter-music h3 {
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.letter-music audio {
+    width: 100%;
+}
+
+
+/* =========================================
+   PERSONAL LETTER POPUP
+========================================= */
+
+/* CSS Position Fixed:
+   Keeps the popup above the webpage */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.65);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    position: relative;
+    background-color: var(--white);
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 15px;
+    padding: 45px;
+    text-align: center;
+    animation: popupAnimation 0.3s ease;
+}
+
+.modal-content h2 {
+    color: var(--navy);
+    margin: 15px 0 25px;
+}
+
+.modal-content p {
+    margin-bottom: 18px;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 32px;
+    border: none;
+    background-color: transparent;
+    color: var(--navy);
+}
+
+.letter-signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--navy);
+    margin-top: 25px;
+}
+
+
+/* CSS Keyframes:
+   Creates a popup animation */
+
+@keyframes popupAnimation {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================
+   6. BACKGROUND PAGE
+========================================= */
+
+
+/* =========================================
+   INTRODUCTION SECTION
+========================================= */
+
+.background-intro-section {
+    padding: 70px 8%;
+    background-color: var(--white);
+}
+
+.background-intro-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: 70px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.background-photo-frame {
+    width: 100%;
+    max-width: 420px;
+}
+
+.background-photo {
+    padding: 8px;
+    border: 2px solid var(--navy);
+    border-radius: 200px 200px 15px 15px;
+    overflow: hidden;
+}
+
+.background-photo img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 190px 190px 10px 10px;
+}
+
+.background-intro-content h2 {
+    font-size: 46px;
+    margin-bottom: 15px;
+}
+
+.background-small-line {
+    width: 65px;
+    height: 3px;
+    background-color: var(--navy);
+    margin: 20px 0;
+}
+
+.background-intro-content p {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+
+/* =========================================
+   PERSONAL PROFILE CARD
+========================================= */
+
+.background-biodata-section {
+    padding: 70px 8%;
+    background-color: var(--light-blue);
+}
+
+.profile-card {
+    max-width: 950px;
+    margin: auto;
+    background-color: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+}
+
+
+/* Profile card header */
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 15px 25px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+/* Profile card body */
+
+.profile-body {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    gap: 35px;
+    padding: 35px;
+}
+
+.profile-photo {
+    border: 4px solid var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.profile-information h2 {
+    font-size: 30px;
+    color: var(--navy);
+}
+
+.profile-nickname {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 8px 0 20px;
+}
+
+
+/* =========================================
+   BIODATA TABLE
+========================================= */
+
+/* CSS Border Collapse:
+   Combines table borders */
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.profile-table th,
+.profile-table td {
+    padding: 13px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.profile-table th {
+    width: 40%;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.profile-table tr:last-child th,
+.profile-table tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Profile card bottom */
+
+.profile-bottom {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 12px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+
+/* =========================================
+   HER FAVOURITE THINGS
+========================================= */
+
+.favourites-section {
+    padding: 70px 8%;
+    background-color: var(--navy);
+}
+
+.favourites-section .background-section-heading h2,
+.favourites-section .background-section-heading p {
+    color: var(--white);
+}
+
+
+/* CSS Grid:
+   repeat(3, 1fr) creates three equal columns */
+
+.favourites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.favourite-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.favourite-card:hover {
+    transform: translateY(-6px);
+}
+
+.favourite-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.favourite-content {
+    padding: 22px;
+    text-align: center;
+}
+
+.favourite-content span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.favourite-content h3 {
+    color: var(--navy);
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   HER BELOVED CATS
+========================================= */
+
+.cats-section {
+    padding: 70px 8%;
+    background-color: var(--white);
+}
+
+.cats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.cat-card {
+    position: relative;
+    background-color: var(--white);
+    padding: 12px 12px 25px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+    text-align: center;
+    transform: rotate(-2deg);
+    transition: 0.3s;
+}
+
+/* CSS nth-child:
+   Selects a specific child element */
+
+.cat-card:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.cat-card:nth-child(3) {
+    transform: rotate(-1deg);
+}
+
+.cat-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.cat-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.cat-card h3 {
+    color: var(--navy);
+    margin: 18px 0 8px;
+}
+
+.cat-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+
+/* =========================================
+   HER FAVOURITE MOVIES
+========================================= */
+
+.movies-section {
+    background-color: var(--light-blue);
+    padding: 70px 8%;
+}
+
+
+/* CSS Grid:
+   Creates three equally sized columns. */
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* Movie card appearance */
+
+.movie-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    border-bottom: 5px solid var(--navy);
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+
+/* CSS Hover and Transform:
+   Moves the card slightly upwards. */
+
+.movie-card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* CSS Aspect Ratio:
+   Maintains the same video size for all movies.
+
+   16 / 9:
+   Standard widescreen video proportions. */
+
+.movies-grid .movie-card iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: none;
+}
+
+
+/* Movie information */
+
+.movie-information {
+    padding: 25px 15px;
+    text-align: center;
+}
+
+
+/* Movie title */
+
+.movie-information h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+
+/* Movie genre and release year */
+
+.movie-information p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   RESPONSIVE MOVIE SECTION
+========================================= */
+
+/* Tablet: Two columns */
+
+@media screen and (max-width: 768px) {
+
+    .movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+}
+
+
+/* Mobile: One column */
+
+@media screen and (max-width: 480px) {
+
+    .movies-section {
+        padding: 45px 6%;
+    }
+
+    .movies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-information h3 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* =========================================
+   FAMILY BACKGROUND SECTION
+========================================= */
+
+.background-family-section {
+    padding: 70px 8%;
+    background-color: var(--white);
+}
+
+
+/* CSS Grid:
+   Arranges the photograph on the left
+   and family information on the right. */
+
+.background-family-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* =========================================
+   FAMILY PHOTOGRAPH FRAME
+========================================= */
+
+/* CSS Transform: Rotate
+   Creates a scrapbook photograph effect.
+
+   CSS Box Shadow:
+   Adds a shadow around the photograph. */
+
+
+.background-family-photo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    min-width: 0;
+    margin: auto;
+    background-color: var(--white);
+    padding: 15px 15px 25px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    transform: rotate(-3deg);
+}
+
+
+
+/* Family photograph container */
+
+.background-family-photo {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+
+/* CSS Height Auto:
+   Maintains the original image proportions.
+
+   CSS Object Fit Contain:
+   Displays the entire photograph without cropping. */
+
+.background-family-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+
+/* Photograph caption */
+
+.family-photo-caption {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--navy);
+    margin-top: 18px;
+}
+
+
+/* =========================================
+   FAMILY INFORMATION
+========================================= */
+
+/* CSS Text Align:
+   Aligns the information to the left. */
+
+.background-family-content {
+    text-align: left;
+}
+
+
+/* Small heading */
+
+.background-family-content .background-eyebrow {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+
+/* Main heading */
+
+.background-family-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+
+/* Italic heading colour */
+
+.background-family-content h2 em {
+    color: var(--navy);
+}
+
+
+/* Family description */
+
+.background-family-content > p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   FAMILY STATISTICS
+========================================= */
+
+/* CSS Grid:
+   repeat(3, 1fr) creates three equal columns. */
+
+.family-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+}
+
+
+.family-stat {
+    text-align: center;
+}
+
+
+.family-stat h3 {
+    color: var(--navy);
+    font-size: 38px;
+}
+
+
+.family-stat p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   RESPONSIVE FAMILY SECTION
+========================================= */
+
+/* CSS Media Query:
+   Adjusts the layout for smaller screens. */
+
+@media screen and (max-width: 768px) {
+
+    .background-family-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .background-family-content {
+        text-align: center;
+    }
+
+    .background-family-content h2 {
+        font-size: 32px;
+    }
+
+    .background-family-photo-frame {
+        max-width: 450px;
+        margin: auto;
+    }
+
+    .background-family-photo img {
+        height: auto;
+    }
+
+}
+
+
+@media screen and (max-width: 480px) {
+
+    .background-family-section {
+        padding: 45px 6%;
+    }
+
+    .background-family-content h2 {
+        font-size: 28px;
+    }
+
+    .background-family-content .background-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .background-family-content > p {
+        font-size: 14px;
+    }
+
+    .family-stat h3 {
+        font-size: 30px;
+    }
+
+    .family-stat p {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   CHILDHOOD MEMORIES
+========================================= */
+
+.background-memories-section {
+    padding: 70px 8%;
+    background-color: var(--light-blue);
+}
+
+.background-memories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.background-memory-card {
+    padding: 10px;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.background-memory-card:hover {
+    transform: translateY(-5px);
+}
+
+.background-memory-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+
+/* =========================================
+   7. EDUCATION PAGE
+========================================= */
+
+
+/* =========================================
+   EDUCATION INTRODUCTION
+========================================= */
+
+.journey-intro {
+    padding: 60px 8%;
+    background-color: var(--white);
+}
+
+.journey-photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* CSS Object Fit: Cover
+   Makes photographs fill their frames */
+
+.journey-photos img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 130px 130px 10px 10px;
+    border: 4px solid var(--navy);
+    transition: 0.3s;
+}
+
+.journey-photos img:hover {
+    transform: translateY(-5px);
+}
+
+
+/* =========================================
+   EDUCATION TIMELINE
+========================================= */
+
+.journey-education {
+    padding: 70px 8%;
+    background-color: var(--white);
+}
+
+.education-timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: auto;
+}
+
+
+/* CSS Pseudo-element: ::before
+   Creates the vertical timeline line */
+
+.education-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background-color: var(--navy);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Timeline circle */
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    background-color: var(--navy);
+    border: 4px solid var(--white);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--navy);
+    z-index: 1;
+}
+
+
+/* Timeline photograph */
+
+.timeline-photo {
+    background-color: var(--white);
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.timeline-photo img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+
+
+/* Timeline information */
+
+.timeline-content {
+    padding: 20px;
+}
+
+.timeline-year {
+    display: inline-block;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.timeline-content h3 {
+    font-size: 28px;
+    color: var(--navy);
+    margin: 12px 0;
+}
+
+.timeline-content p {
+    color: var(--muted);
+}
+
+
+/* CSS nth-child(even):
+   Alternates photograph and text positions */
+
+.timeline-item:nth-child(even) .timeline-photo {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+}
+
+
+/* =========================================
+   ACHIEVEMENTS SECTION
+========================================= */
+
+.journey-achievements {
+    background-color: var(--light-blue);
+    padding: 70px 8%;
+}
+
+
+/* CSS Grid:
+   Six equal columns.
+
+   First three cards occupy two columns each.
+
+   Last two cards occupy three columns each. */
+
+.achievement-gallery {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.achievement-card {
+    grid-column: span 2;
+    min-width: 0;
+    background-color: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-bottom: 5px solid var(--navy);
+    border-radius: 12px;
+    padding: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* Clickable achievement photographs */
+
+.achievement-photo {
+    display: block;
+    width: 100%;
+    background-color: var(--light-blue);
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.achievement-photo img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: cover;
+    transition: 0.3s;
+}
+
+
+/* CSS Transform: Scale
+   Enlarges the photograph slightly */
+
+.achievement-photo:hover img {
+    transform: scale(1.03);
+}
+
+.achievement-information {
+    padding: 20px 10px;
+}
+
+.achievement-year {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.achievement-information h3 {
+    color: var(--navy);
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.achievement-information p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.achievement-result {
+    display: inline-block;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.achievement-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   ACHIEVEMENT PHOTO POPUP
+========================================= */
+
+.achievement-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.92);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 65px 25px;
+}
+
+#achievementLargeImage {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 5px solid var(--white);
+    border-radius: 8px;
+}
+
+.achievement-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background-color: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 40px;
+}
+
+.achievement-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: var(--white);
+    color: var(--navy);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   INVOLVEMENT SECTION
+========================================= */
+
+.journey-involvement {
+    padding: 70px 8%;
+    background-color: var(--white);
+}
+
+.involvement-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+
+/* Interactive year tabs */
+
+.involvement-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.involvement-tab {
+    min-width: 150px;
+    padding: 14px 20px;
+    background-color: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--navy);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.involvement-tab:hover,
+.involvement-tab.active {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+
+/* CSS Display None:
+   Hides unselected tab content */
+
+.involvement-content {
+    display: none;
+    background-color: var(--light-blue);
+    padding: 35px;
+    border-left: 5px solid var(--navy);
+    border-radius: 8px;
+}
+
+
+/* CSS Display Block:
+   Displays the selected tab content */
+
+.involvement-content.active {
+    display: block;
+    animation: popupAnimation 0.3s ease;
+}
+
+.involvement-content h3 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.involvement-content ul {
+    padding-left: 25px;
+}
+
+.involvement-content li {
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   EDUCATION CLOSING SECTION
+========================================= */
+
+.journey-closing {
+    padding: 70px 8%;
+    background-color: var(--light-blue);
+    text-align: center;
+}
+
+.journey-closing h2 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.journey-closing p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   8. LITTLE MOMENTS PAGE
+========================================= */
+
+
+/* Back to home link */
+
+.back-home {
+    display: inline-block;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 20px 5% 0;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   GALLERY HERO SECTION
+========================================= */
+
+.gallery-hero {
+    text-align: center;
+    padding: 35px 5% 60px;
+}
+
+.gallery-hero h1 {
+    color: var(--navy);
+}
+
+.gallery-line {
+    width: 70px;
+    height: 3px;
+    background-color: var(--navy);
+    margin: 20px auto 35px;
+}
+
+
+/* =========================================
+   PHOTO COLLAGE
+========================================= */
+
+/* CSS Flexbox:
+   Arranges photographs horizontally */
+
+.hero-collage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.collage-photo {
+    width: 30%;
+    height: 320px;
+    object-fit: cover;
+    border: 10px solid var(--white);
+    border-bottom: 25px solid var(--white);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+
+/* CSS Transform: Rotate
+   Creates a scrapbook collage effect */
+
+.collage-left {
+    transform: rotate(-9deg);
+}
+
+.collage-middle {
+    transform: rotate(0deg);
+    z-index: 1;
+}
+
+.collage-right {
+    transform: rotate(9deg);
+}
+
+.collage-photo:hover {
+    transform: rotate(0deg) scale(1.05);
+    z-index: 2;
+}
+
+
+/* =========================================
+   GALLERY STATISTICS
+========================================= */
+
+.gallery-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin: 40px 0 25px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item h2 {
+    color: var(--navy);
+    font-size: 48px;
+}
+
+.stat-item p {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+
+/* Gallery buttons */
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.explore-btn {
+    background-color: var(--white);
+    color: var(--navy);
+}
+
+.explore-btn:hover {
+    color: var(--white);
+}
+
+
+/* =========================================
+   PHOTO AND VIDEO GALLERY
+========================================= */
+
+.media-section {
+    padding: 60px 8%;
+    background-color: var(--light-blue);
+}
+
+
+/* =========================================
+   MEDIA TABS
+========================================= */
+
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.tab-btn {
+    background-color: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--navy);
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+
+/* =========================================
+   PHOTO GRID
+========================================= */
+
+/* CSS Grid:
+   Displays three photographs per row */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.photo-card {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--white);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    cursor: zoom-in;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+}
+
+.photo-card:hover img {
+    transform: scale(1.02);
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 35px;
+}
+
+.page-btn {
+    background-color: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--navy);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.page-btn.active,
+.page-btn:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+
+/* CSS Disabled:
+   Styles unavailable pagination buttons */
+
+.page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background-color: var(--white);
+    color: var(--navy);
+}
+
+.page-info {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   VIDEO GALLERY
+========================================= */
+
+/* CSS Grid:
+   Three videos per row.
+   Six videos create two rows. */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: start;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.video-card {
+    min-width: 0;
+    background-color: var(--white);
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+
+/* CSS Height Auto:
+   Maintains the original video proportions.
+
+   CSS Object Fit Contain:
+   Prevents video cropping and stretching. */
+
+.video-card video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    background-color: #000000;
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   GALLERY PHOTO ENLARGEMENT POPUP
+========================================= */
+
+.gallery-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.92);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 25px;
+}
+
+.modal-image {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 5px solid var(--white);
+    border-radius: 8px;
+}
+
+.gallery-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background-color: transparent;
+    color: var(--white);
+    border: none;
+    font-size: 40px;
+}
+
+.modal-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: var(--white);
+    color: var(--navy);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   9. CONTACT PAGE
+========================================= */
+
+/* CSS Min Height: 100vh
+   Makes the page at least as tall as the screen */
+
+.contact-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.contact-social-section {
+    flex: 1;
+    padding: 80px 8%;
+    background-color: var(--white);
+}
+
+.contact-section-heading h2 {
+    font-size: 46px;
+}
+
+
+/* =========================================
+   SOCIAL MEDIA PROFILE CARDS
+========================================= */
+
+.contact-social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.contact-social-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 25px;
+    background-color: var(--white);
+    border: 1px solid var(--navy);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.contact-social-card:hover {
+    transform: translateY(-6px);
+    background-color: var(--light-blue);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+
+/* CSS Pseudo-element: After
+   Adds a decorative external-link arrow */
+
+.contact-social-card::after {
+    content: "↗";
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 20px;
+    color: var(--navy);
+}
+
+
+/* =========================================
+   SOCIAL MEDIA PROFILE PHOTOGRAPHS
+========================================= */
+
+/* CSS Border Radius: 50%
+   Creates a circular photograph */
+
+.contact-profile-photo {
+    width: 135px;
+    height: 135px;
+    padding: 5px;
+    border: 3px solid var(--navy);
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.contact-profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.contact-social-card h3 {
+    color: var(--navy);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.contact-username {
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-link-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   10. SHARED WEBSITE FOOTER
+========================================= */
+
+.contact-footer {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 8% 20px;
+}
+
+.contact-footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+
+/* Footer navigation */
+
+.contact-footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.contact-footer-links a {
+    font-size: 13px;
+    color: var(--white);
+}
+
+.contact-footer-links a:hover {
+    text-decoration: underline;
+}
+
+
+/* Footer copyright */
+
+.contact-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 20px;
+}
+
+.contact-footer-bottom p {
+    font-size: 12px;
+    color: var(--white);
+}
+
+
+/* =========================================
+   11. BACK TO TOP BUTTON
+========================================= */
+
+/* CSS Position Fixed:
+   Keeps the button at the bottom-right
+   while scrolling */
+
+#topBtn {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    background-color: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--white);
+    border-radius: 50%;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#topBtn:hover {
+    background-color: var(--dark-navy);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   12. KEYBOARD FOCUS
+========================================= */
+
+/* CSS Focus Visible:
+   Displays an outline for keyboard users */
+
+button:focus-visible,
+a:focus-visible,
+.photo-card:focus-visible {
+    outline: 3px solid var(--dark-navy);
+    outline-offset: 4px;
+}
+
+.side-menu a:focus-visible,
+.side-menu button:focus-visible {
+    outline-color: var(--white);
+}
+
+
+/* =========================================
+   13. RESPONSIVE WEBSITE DESIGN
+========================================= */
+
+/* CSS Media Query:
+   Changes the layout according to
+   the user's screen size */
+
+
+/* =========================================
+   TABLET SCREEN
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .navbar {
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    .background-intro-layout,
+    .background-family-layout,
+    .letter-container {
+        gap: 35px;
+    }
+
+    .mySlides img {
+        height: 400px;
+    }
+
+    .journey-photos img {
+        height: 220px;
+    }
+
+    .photo-card img {
+        height: 240px;
+    }
+
+    .collage-photo {
+        height: 260px;
+    }
+
+    .profile-body {
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .profile-information h2 {
+        font-size: 25px;
+    }
+
+    .timeline-item {
+        gap: 55px;
+    }
+
+    .favourite-card img,
+    .cat-card img {
+        height: 210px;
+    }
+
+    .achievement-photo img {
+        height: 230px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL TABLET SCREEN
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .hero {
+        padding-top: 40px;
+    }
+
+    .mySlides img {
+        height: 350px;
+    }
+
+    /* Changes two columns into one column */
+
+    .letter-container,
+    .background-intro-layout,
+    .background-family-layout,
+    .profile-body {
+        grid-template-columns: 1fr;
+    }
+
+    .letter-text {
+        text-align: center;
+    }
+
+    .letter-text h2,
+    .background-intro-content h2 {
+        font-size: 36px;
+    }
+
+    .background-photo-frame {
+        max-width: 350px;
+        margin: auto;
+    }
+
+    .background-photo img {
+        height: 380px;
+    }
+
+    .profile-photo {
+        max-width: 350px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .profile-information h2,
+    .profile-nickname {
+        text-align: center;
+    }
+
+    /* Displays two cards per row */
+
+    .favourites-grid,
+    .cats-grid,
+    .movies-grid,
+    .background-memories-grid,
+    .photo-grid,
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .journey-photos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .journey-photos img {
+        height: 270px;
+    }
+
+    .background-family-content {
+        text-align: center;
+    }
+
+    .background-family-photo-frame {
+        max-width: 450px;
+        margin: auto;
+    }
+
+    .background-family-photo img {
+        width: 100%;
+        height: auto;
+    }
+
+    .background-memory-card img {
+        height: 250px;
+    }
+
+    /* Two achievement cards per row */
+
+    .achievement-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .achievement-card,
+    .achievement-card:nth-child(4),
+    .achievement-card:nth-child(5) {
+        grid-column: span 1;
+    }
+
+    .achievement-card:last-child {
+        grid-column: span 2;
+    }
+
+    .achievement-photo img {
+        height: 220px;
+    }
+
+    .collage-photo {
+        height: 210px;
+        border-width: 5px;
+        border-bottom-width: 15px;
+    }
+
+    .gallery-stats {
+        gap: 35px;
+    }
+
+    .contact-section-heading h2 {
+        font-size: 36px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE PHONE SCREEN
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .top-bar {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+
+    /* Responsive navigation bar */
+
+    .navbar {
+        padding: 18px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .logo-large {
+        font-size: 25px;
+    }
+
+    .logo-small {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .navbar-right {
+        gap: 8px;
+    }
+
+    .menu-button {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+    }
+
+    #clock {
+        max-width: 125px;
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .side-menu {
+        padding: 30px 20px;
+    }
+
+    .small-heading,
+    .background-eyebrow,
+    .contact-eyebrow,
+    .small-title {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+
+    /* Responsive slideshow */
+
+    .mySlides img {
+        height: 280px;
+    }
+
+    .prev,
+    .next {
+        width: 33px;
+        height: 33px;
+        font-size: 15px;
+    }
+
+    .prev {
+        left: 8px;
+    }
+
+    .next {
+        right: 8px;
+    }
+
+    .slideshow-caption {
+        font-size: 15px;
+    }
+
+
+    /* Responsive section spacing */
+
+    .letter-section,
+    .background-intro-section,
+    .background-biodata-section,
+    .favourites-section,
+    .cats-section,
+    .movies-section,
+    .background-family-section,
+    .background-memories-section,
+    .journey-intro,
+    .journey-education,
+    .journey-achievements,
+    .journey-involvement,
+    .journey-closing,
+    .media-section,
+    .contact-social-section {
+        padding: 45px 6%;
+    }
+
+    .polaroid img {
+        height: 280px;
+    }
+
+
+    /* Responsive profile card */
+
+    .profile-body {
+        padding: 18px;
+    }
+
+    .profile-header {
+        font-size: 10px;
+        padding: 12px 15px;
+    }
+
+    .profile-table {
+        font-size: 12px;
+    }
+
+    .profile-photo img {
+        height: 300px;
+    }
+
+
+    /* Displays one card per row */
+
+    .favourites-grid,
+    .cats-grid,
+    .movies-grid,
+    .background-memories-grid,
+    .contact-social-grid,
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cat-card {
+        max-width: 320px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .favourite-card img,
+    .cat-card img {
+        height: 260px;
+    }
+
+
+    /* Family photograph maintains
+       its original proportions */
+
+    .background-family-photo img {
+        width: 100%;
+        height: auto;
+    }
+
+    .family-stat h3 {
+        font-size: 30px;
+    }
+
+    .family-stat p {
+        font-size: 10px;
+    }
+
+
+    /* Responsive education photographs */
+
+    .journey-photos {
+        gap: 12px;
+    }
+
+    .journey-photos img {
+        height: 200px;
+    }
+
+
+    /* Mobile education timeline:
+       Moves the timeline line to the left */
+
+    .education-timeline::before {
+        left: 10px;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding-left: 35px;
+        margin-bottom: 35px;
+    }
+
+    .timeline-dot {
+        left: 10px;
+        top: 25px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-photo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+        grid-column: 1;
+        grid-row: 2;
+        text-align: left;
+    }
+
+    .timeline-photo img {
+        height: 200px;
+    }
+
+    .timeline-content {
+        padding: 10px;
+    }
+
+    .timeline-content h3 {
+        font-size: 24px;
+    }
+
+
+    /* One achievement card per row */
+
+    .achievement-gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .achievement-card,
+    .achievement-card:nth-child(4),
+    .achievement-card:nth-child(5),
+    .achievement-card:last-child {
+        grid-column: span 1;
+    }
+
+    .achievement-photo img {
+        height: 240px;
+    }
+
+    .achievement-information {
+        padding: 15px 10px;
+    }
+
+    .achievement-information h3 {
+        font-size: 21px;
+    }
+
+
+    /* Responsive involvement tabs */
+
+    .involvement-tab {
+        min-width: 120px;
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .involvement-content {
+        padding: 20px;
+        font-size: 14px;
+    }
+
+
+    /* Responsive gallery */
+
+    .gallery-hero {
+        padding-bottom: 40px;
+    }
+
+    .collage-photo {
+        height: 155px;
+        border-width: 4px;
+        border-bottom-width: 12px;
+    }
+
+    .gallery-stats {
+        gap: 25px;
+    }
+
+    .stat-item h2 {
+        font-size: 35px;
+    }
+
+    .stat-item p {
+        font-size: 9px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .main-button,
+    .journey-button,
+    .click-btn,
+    .explore-btn {
+        padding: 10px 18px;
+        font-size: 12px;
+    }
+
+    .tab-btn {
+        padding: 10px 18px;
+        font-size: 12px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .photo-card {
+        padding: 6px;
+    }
+
+    .photo-card img {
+        height: 180px;
+    }
+
+    .video-card {
+        max-width: 350px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .page-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+
+    /* Responsive personal letter popup */
+
+    .modal-content {
+        padding: 30px 22px;
+    }
+
+    .modal-content h2 {
+        font-size: 28px;
+    }
+
+    .modal-content p {
+        font-size: 14px;
+    }
+
+
+    /* Responsive contact page */
+
+    .contact-section-heading h2 {
+        font-size: 32px;
+    }
+
+    .contact-social-card {
+        max-width: 350px;
+        width: 100%;
+        margin: auto;
+    }
+
+
+    /* Responsive footer */
+
+    .contact-footer {
+        padding: 30px 6% 20px;
+    }
+
+    .contact-footer-links {
+        gap: 15px;
+    }
+
+    .contact-footer-links a {
+        font-size: 11px;
+    }
+
+    .contact-footer-bottom p {
+        font-size: 10px;
+    }
+
+
+    /* Responsive back to top button */
+
+    #topBtn {
+        right: 15px;
+        bottom: 15px;
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+
+/* =========================================
+   ACHIEVEMENT PHOTO FRAME
+========================================= */
+
+.achievement-photo {
+    display: block;
+    width: 100%;
+    height: 250px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+/* CSS Object Fit Cover:
+   Fills the entire photograph frame.
+
+   Object Position Center:
+   Positions the photograph in the centre. */
+
+.achievement-gallery .achievement-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =========================================
+   END OF STYLESHEET
+========================================= */
